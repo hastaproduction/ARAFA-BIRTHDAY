@@ -73,6 +73,16 @@ button:disabled{opacity:.7;cursor:default}
 @keyframes wishRise{0%{opacity:0;transform:translateY(30px) scale(.94);filter:blur(5px)}70%{opacity:1}100%{opacity:1;transform:none;filter:none}}
 .well-symbol{font-size:3.2rem;margin:16px 0;filter:drop-shadow(0 0 18px #f6d98b88)}
 
+
+.finale-stage{position:relative;overflow:hidden;margin:24px auto 8px;padding:30px 12px;border:1px solid #f6d98b77;border-radius:20px;background:radial-gradient(ellipse at center,#6a328455,transparent 70%),#100b2b55}
+.finale-name{font:700 clamp(2.7rem,12vw,6rem)/1 Arial,sans-serif;letter-spacing:.12em;color:#fff2c8;text-shadow:0 0 8px #fff,0 0 22px #f6d98b,0 0 48px #c78aff;animation:nameGlow 2.8s ease-in-out infinite alternate}
+@keyframes nameGlow{to{filter:brightness(1.35);text-shadow:0 0 14px #fff,0 0 34px #f6d98b,0 0 72px #dba7ef}}
+.finale-caption{margin:16px auto 0;color:#e8d9f6;font: .88rem/1.7 Arial,sans-serif}
+.finale-message{display:none;margin:20px auto 0;padding:22px;max-width:600px;border:1px solid #f6d98b88;border-radius:18px;background:linear-gradient(135deg,#f6d98b20,#dba7ef25);color:#fff1d1;font:1.12rem/1.9 Georgia,serif;animation:appear .9s ease}
+.finale-message.show{display:block}
+.finale-firework{position:absolute;z-index:2;width:7px;height:7px;border-radius:50%;pointer-events:none;background:#ffe9a6;box-shadow:0 0 8px 3px #f6d98b,0 0 22px 8px #dba7ef;animation:fireworkPop 1.4s ease-out forwards}
+@keyframes fireworkPop{0%{opacity:0;transform:scale(.2)}15%{opacity:1}100%{opacity:0;transform:scale(8)}}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -103,6 +113,12 @@ button:disabled{opacity:.7;cursor:default}
 <div class="well-form"><label for="wishInput" class="sound-note" style="display:block;text-align:left;margin:0 0 9px">Ton souhait, Arafa…</label><textarea id="wishInput" maxlength="180" placeholder="Écris ici le souhait que tu veux envoyer dans les étoiles…" aria-describedby="wishHelp"></textarea><p id="wishHelp" class="sound-note">180 caractères maximum. Ton souhait reste sur cette page et n'est envoyé à personne.</p><button id="sendWish">🌠 Envoyer mon souhait</button></div>
 <div class="well-result" id="wellResult" aria-live="polite"></div>
 </section>
+
+<section class="panel" aria-label="Le grand final magique"><h2>Le grand final magique</h2><p>Quand tu seras prête, appuie sur le bouton… et laisse les étoiles célébrer ton prénom. 🌠</p>
+<div class="finale-stage" id="finaleStage"><div class="finale-name">ARAFA</div><p class="finale-caption">✦ Un prénom, mille étoiles, une sœur unique. ✦</p></div>
+<button id="finaleButton">🎆 Lancer le grand final</button>
+<div class="finale-message" id="finaleMessage" aria-live="polite">Arafa, que la vie t'offre des jours lumineux, des rêves qui deviennent réalité et un bonheur qui ne s'épuise jamais. Continue de briller, de croire en toi et d'avancer avec courage. Tu es et tu resteras une sœur précieuse. Joyeux anniversaire ! ❤️<br><br>Avec tout mon amour,<br><strong>Ton frère 💜</strong></div></section>
+
 <section class="panel" aria-label="Dernière surprise"><h2>Un dernier secret…</h2><p>Il reste une dernière petite étoile à découvrir.</p><div style="margin-top:18px"><button id="secretBtn" class="secondary">🔐 Révéler le secret</button></div><div class="secret" id="secret"><p>🌟 Arafa, n'oublie jamais que tu es unique, que tu mérites le meilleur et que ton frère croit en toi. Que la vie t'offre mille raisons de sourire. Je t'aime, ma sœur ! 💜</p></div></section>
 <div style="margin-top:18px"><button id="sound" class="secondary" aria-pressed="false">♫ Activer l'ambiance magique</button><p class="sound-note">Son doux facultatif — tu peux l'arrêter à tout moment.</p></div>
 <div class="footer"><span class="sparkle">✦</span> Créé spécialement pour Arafa Touré <span class="sparkle">✦</span><br>Avec amour, par ton frère · HASTA PRODUCTION</div>
@@ -150,6 +166,9 @@ function init(){
   listen('starRain','click',()=>{if($('wishCard'))$('wishCard').textContent='☄️ Que les étoiles veillent sur toi, Arafa ! 💜';burst()});
   document.querySelectorAll('.chest-open').forEach(b=>b.addEventListener('click',()=>{const n=b.dataset.chest;if($('chestCard'+n))$('chestCard'+n).classList.add('opened');if($('chestReveal'+n))$('chestReveal'+n).classList.add('show');b.textContent='✨ Trésor découvert';b.disabled=true;const count=document.querySelectorAll('.chest-open:disabled').length;if($('chestStatus'))$('chestStatus').textContent=count===3?'Les trois trésors sont à toi, Arafa ! 💜':count+' trésor'+(count>1?'s':'')+' découvert'+(count>1?'s':'')+' sur 3.';burst()}));
   listen('sendWish','click',()=>{const field=$('wishInput'),result=$('wellResult');if(!field||!result)return;const wish=field.value.trim();if(!wish){field.focus();return;}result.textContent='✨ « '+wish+' » ✨\nTon souhait s’envole maintenant vers les étoiles. Garde confiance en tes rêves, Arafa. 💜';result.classList.remove('show');void result.offsetWidth;result.classList.add('show');field.value='';const b=$('sendWish');if(b)b.textContent='🌟 Souhait envoyé';burst()});
+
+  listen('finaleButton','click',()=>{const stage=$('finaleStage'),message=$('finaleMessage'),button=$('finaleButton');if(message)message.classList.add('show');if(button){button.textContent='💖 Que la magie continue !';button.disabled=true;}if(stage&&!reduced){for(let i=0;i<18;i++){const spark=document.createElement('span');spark.className='finale-firework';spark.style.left=(8+Math.random()*84)+'%';spark.style.top=(12+Math.random()*76)+'%';spark.style.animationDelay=(Math.random()*.65)+'s';stage.appendChild(spark);window.setTimeout(()=>spark.remove(),2200);} }burst();if(stage)stage.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});});
+
   function countdown(){const now=new Date();let target=new Date(now.getFullYear(),10,28);if(now>=target)target=new Date(now.getFullYear()+1,10,28);let d=target-now;const vals=[Math.floor(d/86400000)];d%=86400000;vals.push(Math.floor(d/3600000));d%=3600000;vals.push(Math.floor(d/60000));vals.push(Math.floor(d/1000)%60);['days','hours','minutes','seconds'].forEach((id,i)=>{if($(id))$(id).textContent=i?String(vals[i]).padStart(2,'0'):vals[i];});}
   countdown();window.setInterval(countdown,1000);
   let audio=null,osc=[],soundOn=false;
