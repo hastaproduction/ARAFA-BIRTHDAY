@@ -108,37 +108,56 @@ button:disabled{opacity:.7;cursor:default}
 <div class="footer"><span class="sparkle">✦</span> Créé spécialement pour Arafa Touré <span class="sparkle">✦</span><br>Avec amour, par ton frère · HASTA PRODUCTION</div>
 </main>
 <script>
-(()=>{
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');let stars=[],w=0,h=0;
-function resize(){w=canvas.width=innerWidth*devicePixelRatio;h=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';stars=Array.from({length:Math.min(180,Math.floor(innerWidth/5))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.7+.3,a:Math.random(),s:Math.random()*.012+.003}))}
-function draw(){ctx.clearRect(0,0,w,h);for(const s of stars){s.a+=s.s;if(s.a>1||s.a<.15)s.s*=-1;ctx.globalAlpha=s.a;ctx.fillStyle='#fff4d4';ctx.beginPath();ctx.arc(s.x,s.y,s.r*devicePixelRatio,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;if(!reduced)requestAnimationFrame(draw)}
-addEventListener('resize',resize);resize();draw();
-const conf=document.getElementById('confetti'),c=conf.getContext('2d');let bits=[],anim=false;
-function burst(){if(reduced)return;conf.width=innerWidth*devicePixelRatio;conf.height=innerHeight*devicePixelRatio;bits=Array.from({length:150},()=>({x:innerWidth*devicePixelRatio/2,y:innerHeight*.35*devicePixelRatio,vx:(Math.random()-.5)*11*devicePixelRatio,vy:(Math.random()*-9-3)*devicePixelRatio,size:(Math.random()*5+3)*devicePixelRatio,life:100+Math.random()*60,hue:Math.random()*70+260}));if(!anim){anim=true;frame()}}
-function frame(){c.clearRect(0,0,conf.width,conf.height);bits=bits.filter(b=>b.life-->0&&b.y<conf.height+30);for(const b of bits){b.x+=b.vx;b.y+=b.vy;b.vy+=.16*devicePixelRatio;c.fillStyle='hsl('+b.hue+' 85% 75%)';c.fillRect(b.x,b.y,b.size,b.size*1.5)}if(bits.length)requestAnimationFrame(frame);else anim=false}
-document.getElementById('enter').addEventListener('click',()=>{document.getElementById('intro').classList.add('hide');burst()});
-document.getElementById('start').addEventListener('click',()=>{burst();document.querySelector('.panel').scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'})});
-document.getElementById('blow').addEventListener('click',()=>{document.getElementById('cake').textContent='🍰';document.getElementById('candleText').textContent='Vœu envoyé dans les étoiles ! Qu’il se réalise. ✨';const b=document.getElementById('blow');b.textContent='💖 Vœu envoyé';b.disabled=true;burst()});
-document.getElementById('openLetter').addEventListener('click',()=>{document.getElementById('letter').classList.add('show');document.getElementById('openLetter').textContent='💗 Ta lettre est ouverte';document.getElementById('letter').scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});burst()});
-document.getElementById('secretBtn').addEventListener('click',()=>{document.getElementById('secret').classList.add('show');document.getElementById('secretBtn').textContent='💜 Secret découvert';burst()});
-
-document.getElementById('openGift').addEventListener('click',()=>{document.getElementById('giftBox').classList.add('open');document.getElementById('giftMessage').classList.add('show');document.getElementById('openGift').textContent='💝 Cadeau ouvert';document.getElementById('openGift').disabled=true;burst()});
-const wishes=['Que tes rêves trouvent toujours un chemin vers la réalité. 🌙','Que la paix accompagne tes pensées et la joie remplisse tes journées. 💜','Que ton courage soit plus grand que tes peurs et tes réussites plus grandes que tes attentes. ✨','Que tu sois entourée de personnes sincères et de belles opportunités. 🌷','Que cette nouvelle année t’ouvre des portes merveilleuses. 🌟','N’oublie jamais ta valeur : tu es une personne précieuse. 💛'];
-let wishIndex=-1;
-document.getElementById('newWish').addEventListener('click',()=>{let next;do{next=Math.floor(Math.random()*wishes.length)}while(next===wishIndex);wishIndex=next;document.getElementById('wishCard').textContent=wishes[wishIndex];burst()});
-document.getElementById('starRain').addEventListener('click',()=>{burst();document.getElementById('wishCard').textContent='☄️ Que les étoiles veillent sur toi, Arafa ! 💜'});
-
-document.querySelectorAll('.chest-open').forEach(button=>{button.addEventListener('click',()=>{const n=button.dataset.chest;document.getElementById('chestCard'+n).classList.add('opened');document.getElementById('chestReveal'+n).classList.add('show');button.textContent='✨ Trésor découvert';button.disabled=true;const opened=document.querySelectorAll('.chest-open:disabled').length;document.getElementById('chestStatus').textContent=opened===3?'Les trois trésors sont à toi, Arafa ! Que chacun t’accompagne longtemps. 💜':opened+' trésor'+(opened>1?'s':'')+' découvert'+(opened>1?'s':'')+' sur 3.';burst()})});
-
-document.getElementById('sendWish').addEventListener('click',()=>{const field=document.getElementById('wishInput');const wish=field.value.trim();const result=document.getElementById('wellResult');if(!wish){field.focus();field.placeholder='Écris d’abord ton souhait, Arafa…';return}result.textContent='✨ « '+wish+' » ✨\\nTon souhait s’envole maintenant vers les étoiles. Garde confiance en tes rêves, Arafa. 💜';result.classList.remove('show');void result.offsetWidth;result.classList.add('show');field.value='';document.getElementById('sendWish').textContent='🌟 Souhait envoyé';burst()});
-function updateCountdown(){const now=new Date();let target=new Date(now.getFullYear(),10,28,0,0,0);if(now>=target)target=new Date(now.getFullYear()+1,10,28,0,0,0);let diff=Math.max(0,target-now);const d=Math.floor(diff/86400000);diff%=86400000;const h=Math.floor(diff/3600000);diff%=3600000;const m=Math.floor(diff/60000);const s=Math.floor(diff/1000)%60;document.getElementById('days').textContent=d;document.getElementById('hours').textContent=String(h).padStart(2,'0');document.getElementById('minutes').textContent=String(m).padStart(2,'0');document.getElementById('seconds').textContent=String(s).padStart(2,'0');}
-updateCountdown();setInterval(updateCountdown,1000);
-let audio=null,oscillators=[],gain=null,soundOn=false;
-function startSound(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audio=new AC();gain=audio.createGain();gain.gain.value=.025;gain.connect(audio.destination);[261.63,329.63,392,523.25].forEach((freq,i)=>{const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=freq;g.gain.value=[.22,.12,.1,.07][i];o.connect(g);g.connect(gain);o.start();oscillators.push(o)});soundOn=true;document.getElementById('sound').textContent='♫ Désactiver l’ambiance magique';document.getElementById('sound').setAttribute('aria-pressed','true')}
-function stopSound(){oscillators.forEach(o=>{try{o.stop()}catch(e){}});oscillators=[];if(audio){audio.close();audio=null}soundOn=false;document.getElementById('sound').textContent='♫ Activer l’ambiance magique';document.getElementById('sound').setAttribute('aria-pressed','false')}
-document.getElementById('sound').addEventListener('click',()=>{if(soundOn)stopSound();else startSound()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&soundOn)stopSound()});
+(function(){
+function init(){
+  const $=id=>document.getElementById(id);
+  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const listen=(id,event,fn)=>{const el=$(id);if(el)el.addEventListener(event,fn)};
+  const stars=$('stars');
+  if(stars){
+    const ctx=stars.getContext('2d');
+    if(ctx){
+      const dpr=Math.min(window.devicePixelRatio||1,1.5);
+      stars.width=Math.floor(window.innerWidth*dpr);stars.height=Math.floor(window.innerHeight*dpr);
+      for(let i=0;i<Math.min(100,Math.floor(window.innerWidth/4));i++){
+        const x=Math.random()*stars.width,y=Math.random()*stars.height,r=(Math.random()*1.5+.3)*dpr;
+        ctx.globalAlpha=.35+Math.random()*.65;ctx.fillStyle='#fff4d4';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+      }ctx.globalAlpha=1;
+    }
+  }
+  function burst(){
+    const canvas=$('confetti');if(!canvas||reduced)return;
+    const c=canvas.getContext('2d');if(!c)return;
+    const dpr=Math.min(window.devicePixelRatio||1,1.5);
+    canvas.width=window.innerWidth*dpr;canvas.height=window.innerHeight*dpr;
+    const bits=Array.from({length:65},()=>({x:canvas.width/2,y:canvas.height*.3,vx:(Math.random()-.5)*8*dpr,vy:(Math.random()*-7-2)*dpr,life:65,size:(Math.random()*4+2)*dpr}));
+    function frame(){
+      c.clearRect(0,0,canvas.width,canvas.height);
+      for(const b of bits){b.x+=b.vx;b.y+=b.vy;b.vy+=.15*dpr;b.life--;c.globalAlpha=Math.max(0,b.life/65);c.fillStyle='#'+['f6d98b','dba7ef','ffffff'][Math.floor(Math.random()*3)];c.fillRect(b.x,b.y,b.size,b.size*1.4);}
+      c.globalAlpha=1;
+      if(bits.some(b=>b.life>0))requestAnimationFrame(frame);else c.clearRect(0,0,canvas.width,canvas.height);
+    }requestAnimationFrame(frame);
+  }
+  listen('enter','click',()=>{const intro=$('intro');if(intro)intro.classList.add('hide');burst()});
+  listen('start','click',()=>{burst();const p=document.querySelector('.panel');if(p)p.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'})});
+  listen('blow','click',()=>{if($('cake'))$('cake').textContent='🍰';if($('candleText'))$('candleText').textContent='Vœu envoyé dans les étoiles ! Qu’il se réalise. ✨';const b=$('blow');if(b){b.textContent='💖 Vœu envoyé';b.disabled=true;}burst()});
+  listen('openLetter','click',()=>{if($('letter'))$('letter').classList.add('show');const b=$('openLetter');if(b)b.textContent='💗 Ta lettre est ouverte';if($('letter'))$('letter').scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});burst()});
+  listen('secretBtn','click',()=>{if($('secret'))$('secret').classList.add('show');const b=$('secretBtn');if(b)b.textContent='💜 Secret découvert';burst()});
+  listen('openGift','click',()=>{if($('giftBox'))$('giftBox').classList.add('open');if($('giftMessage'))$('giftMessage').classList.add('show');const b=$('openGift');if(b){b.textContent='💝 Cadeau ouvert';b.disabled=true;}burst()});
+  const wishes=['Que tes rêves trouvent toujours un chemin vers la réalité. 🌙','Que la paix accompagne tes pensées et la joie remplisse tes journées. 💜','Que ton courage soit plus grand que tes peurs et tes réussites plus grandes que tes attentes. ✨','Que tu sois entourée de personnes sincères et de belles opportunités. 🌷','Que cette nouvelle année t’ouvre des portes merveilleuses. 🌟','N’oublie jamais ta valeur : tu es une personne précieuse. 💛'];
+  let wishIndex=-1;
+  listen('newWish','click',()=>{let n;do{n=Math.floor(Math.random()*wishes.length)}while(n===wishIndex);wishIndex=n;if($('wishCard'))$('wishCard').textContent=wishes[n];burst()});
+  listen('starRain','click',()=>{if($('wishCard'))$('wishCard').textContent='☄️ Que les étoiles veillent sur toi, Arafa ! 💜';burst()});
+  document.querySelectorAll('.chest-open').forEach(b=>b.addEventListener('click',()=>{const n=b.dataset.chest;if($('chestCard'+n))$('chestCard'+n).classList.add('opened');if($('chestReveal'+n))$('chestReveal'+n).classList.add('show');b.textContent='✨ Trésor découvert';b.disabled=true;const count=document.querySelectorAll('.chest-open:disabled').length;if($('chestStatus'))$('chestStatus').textContent=count===3?'Les trois trésors sont à toi, Arafa ! 💜':count+' trésor'+(count>1?'s':'')+' découvert'+(count>1?'s':'')+' sur 3.';burst()}));
+  listen('sendWish','click',()=>{const field=$('wishInput'),result=$('wellResult');if(!field||!result)return;const wish=field.value.trim();if(!wish){field.focus();return;}result.textContent='✨ « '+wish+' » ✨\nTon souhait s’envole maintenant vers les étoiles. Garde confiance en tes rêves, Arafa. 💜';result.classList.remove('show');void result.offsetWidth;result.classList.add('show');field.value='';const b=$('sendWish');if(b)b.textContent='🌟 Souhait envoyé';burst()});
+  function countdown(){const now=new Date();let target=new Date(now.getFullYear(),10,28);if(now>=target)target=new Date(now.getFullYear()+1,10,28);let d=target-now;const vals=[Math.floor(d/86400000)];d%=86400000;vals.push(Math.floor(d/3600000));d%=3600000;vals.push(Math.floor(d/60000));vals.push(Math.floor(d/1000)%60);['days','hours','minutes','seconds'].forEach((id,i)=>{if($(id))$(id).textContent=i?String(vals[i]).padStart(2,'0'):vals[i];});}
+  countdown();window.setInterval(countdown,1000);
+  let audio=null,osc=[],soundOn=false;
+  function stopSound(){osc.forEach(o=>{try{o.stop()}catch(e){}});osc=[];if(audio){audio.close();audio=null;}soundOn=false;const b=$('sound');if(b){b.textContent='♫ Activer l’ambiance magique';b.setAttribute('aria-pressed','false');}}
+  listen('sound','click',()=>{if(soundOn){stopSound();return;}const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audio=new AC();const gain=audio.createGain();gain.gain.value=.02;gain.connect(audio.destination);[261.63,329.63,392,523.25].forEach((hz,i)=>{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=hz;g.gain.value=[.2,.12,.1,.06][i];o.connect(g);g.connect(gain);o.start();osc.push(o)});soundOn=true;const b=$('sound');if(b){b.textContent='♫ Désactiver l’ambiance magique';b.setAttribute('aria-pressed','true');}});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&soundOn)stopSound();});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
 </body></html>
