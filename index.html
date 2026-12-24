@@ -1,96 +1,93 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#100b2b">
-  <meta name="description" content="Une surprise magique créée avec amour pour Arafa Touré.">
-  <title>Pour Arafa Touré ✨</title>
-  <style>
-    :root{--night:#100b2b;--violet:#28145a;--gold:#f6d98b;--pink:#f2b9df;--white:#fff9ff}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;min-height:100vh;color:var(--white);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 15%,#46217b 0,#211044 38%,#100b2b 78%);overflow-x:hidden}
-    #stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-    .aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 20% 30%,#a14bd522,transparent 35%),radial-gradient(ellipse at 80% 60%,#e6a6e522,transparent 32%);filter:blur(25px);animation:drift 14s ease-in-out infinite alternate}
-    @keyframes drift{to{transform:translate(4%,3%) scale(1.12)}}
-    main{position:relative;z-index:1;width:min(900px,92%);margin:auto;text-align:center;padding:58px 0 70px}
-    .eyebrow{letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font:600 .72rem Arial,sans-serif}
-    h1{font-size:clamp(2.8rem,10vw,6.4rem);line-height:.98;margin:18px 0 12px;color:#fff5d8;text-shadow:0 0 18px #f6d98b66,0 0 55px #c78aff66;font-weight:500}
-    .name{font-size:clamp(1.4rem,5vw,2.35rem);letter-spacing:.12em;color:var(--gold);margin:14px 0}
-    .subtitle{font:1rem/1.8 Arial,sans-serif;color:#e6d8f5;max-width:600px;margin:18px auto 30px}
-    .moon{font-size:3.5rem;filter:drop-shadow(0 0 20px #f6d98b88);animation:float 4s ease-in-out infinite}
-    @keyframes float{50%{transform:translateY(-12px)}}
-    .panel{margin:28px auto;padding:28px 22px;border:1px solid #f6d98b66;border-radius:24px;background:linear-gradient(145deg,#ffffff12,#ffffff06);box-shadow:0 18px 60px #05021455;backdrop-filter:blur(8px)}
-    .panel h2{font-size:clamp(1.5rem,5vw,2.2rem);font-weight:500;color:var(--gold);margin:0 0 12px}
-    .panel p{font:1rem/1.8 Arial,sans-serif;color:#eee5fa;margin:0 auto;max-width:650px}
-    button{border:1px solid var(--gold);border-radius:999px;padding:14px 23px;background:linear-gradient(135deg,#f6d98b,#dba7ef);color:#24113f;font:700 .9rem Arial,sans-serif;cursor:pointer;box-shadow:0 8px 28px #d9a5f344;transition:transform .2s,filter .2s}
-    button:hover{transform:translateY(-2px);filter:brightness(1.08)}
-    button:focus-visible{outline:3px solid white;outline-offset:4px}
-    .cake{font-size:5rem;margin:12px 0 18px;filter:drop-shadow(0 0 22px #ffcf7c55)}
-    .candles{font: .9rem Arial,sans-serif;color:#e8d9f6;margin:0 0 18px}
-    .letter{display:none;text-align:left;max-width:680px;margin:25px auto 0;padding:25px;border-radius:16px;background:#fff9ed;color:#38244d;box-shadow:0 12px 35px #0005;animation:appear .8s ease}
-    .letter.show{display:block}
-    .letter h3{font-size:1.7rem;color:#70449b;margin:0 0 14px}
-    .letter p{font:1rem/1.9 Georgia,serif;color:#493657}
-    @keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
-    .footer{font: .8rem/1.7 Arial,sans-serif;color:#c9b8df;margin-top:42px}
-    .sparkle{color:var(--gold)}
-    #confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100b2b">
+<meta name="description" content="Une expérience magique créée avec amour pour Arafa Touré.">
+<title>Pour Arafa Touré ✨</title>
+<style>
+:root{--night:#100b2b;--gold:#f6d98b;--pink:#f2b9df;--white:#fff9ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--white);font-family:Georgia,serif;background:radial-gradient(ellipse at 50% 12%,#46217b,#211044 42%,#100b2b 82%);overflow-x:hidden}
+#stars,#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#stars{z-index:0}#confetti{z-index:8}
+.aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 20% 30%,#a14bd522,transparent 35%),radial-gradient(ellipse at 80% 60%,#e6a6e522,transparent 32%);filter:blur(25px);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(4%,3%) scale(1.12)}}
+main{position:relative;z-index:1;width:min(900px,92%);margin:auto;text-align:center;padding:52px 0 70px}
+.eyebrow{letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font:600 .7rem Arial,sans-serif}
+h1{font-size:clamp(2.8rem,10vw,6.4rem);line-height:.98;margin:18px 0 12px;color:#fff5d8;text-shadow:0 0 18px #f6d98b66,0 0 55px #c78aff66;font-weight:500}
+.name{font-size:clamp(1.4rem,5vw,2.35rem);letter-spacing:.12em;color:var(--gold);margin:14px 0}
+.subtitle{font:1rem/1.8 Arial,sans-serif;color:#e6d8f5;max-width:620px;margin:18px auto 28px}
+.moon{font-size:3.5rem;filter:drop-shadow(0 0 20px #f6d98b88);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.panel{margin:26px auto;padding:28px 22px;border:1px solid #f6d98b66;border-radius:24px;background:linear-gradient(145deg,#ffffff12,#ffffff06);box-shadow:0 18px 60px #05021455;backdrop-filter:blur(8px)}
+.panel h2{font-size:clamp(1.5rem,5vw,2.2rem);font-weight:500;color:var(--gold);margin:0 0 12px}
+.panel p{font:1rem/1.8 Arial,sans-serif;color:#eee5fa;margin:0 auto;max-width:650px}
+button{min-height:48px;border:1px solid var(--gold);border-radius:999px;padding:13px 22px;background:linear-gradient(135deg,#f6d98b,#dba7ef);color:#24113f;font:700 .9rem Arial,sans-serif;cursor:pointer;box-shadow:0 8px 28px #d9a5f344;transition:transform .2s,filter .2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+button:focus-visible{outline:3px solid white;outline-offset:4px}
+button:disabled{opacity:.7;cursor:default}
+.secondary{background:#ffffff12;color:#fff;border-color:#d8b8f5}
+.cake{font-size:5rem;margin:12px 0 18px;filter:drop-shadow(0 0 22px #ffcf7c55)}
+.candles{font:.9rem Arial,sans-serif;color:#e8d9f6;margin:0 0 18px}
+.letter{display:none;text-align:left;max-width:680px;margin:25px auto 0;padding:25px;border-radius:16px;background:#fff9ed;color:#38244d;box-shadow:0 12px 35px #0005;animation:appear .8s ease}
+.letter.show{display:block}.letter h3{font-size:1.7rem;color:#70449b;margin:0 0 14px}.letter p{font:1rem/1.9 Georgia,serif;color:#493657}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+.countdown{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px auto}
+.timebox{min-width:74px;padding:13px 10px;border:1px solid #f6d98b66;border-radius:15px;background:#ffffff0d}
+.timebox strong{display:block;font-size:1.7rem;color:var(--gold)}.timebox span{font: .68rem Arial,sans-serif;color:#e7d9f6;text-transform:uppercase;letter-spacing:.08em}
+.secret{display:none;margin:22px auto 0;padding:22px;border:1px dashed var(--gold);border-radius:18px;background:#ffffff0b;animation:appear .7s ease}
+.secret.show{display:block}.secret p{font:1.15rem/1.9 Georgia,serif;color:#fff1d1}
+.sound-note,.footer{font:.8rem/1.7 Arial,sans-serif;color:#c9b8df;margin-top:15px}
+.sparkle{color:var(--gold)}
+.intro{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at center,#43206f,#100b2b 75%);transition:opacity .8s,visibility .8s}
+.intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro-inner{max-width:520px;text-align:center}.intro-star{font-size:4rem;color:var(--gold);animation:float 3s infinite}
+.intro h2{font-size:clamp(2rem,8vw,3.5rem);font-weight:400;color:#fff0c8;margin:15px 0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <canvas id="stars" aria-hidden="true"></canvas><div class="aurora" aria-hidden="true"></div><canvas id="confetti" aria-hidden="true"></canvas>
-  <main>
-    <div class="moon" aria-hidden="true">☾</div>
-    <div class="eyebrow">Une petite surprise rien que pour toi</div>
-    <h1>Joyeux<br>Anniversaire</h1>
-    <div class="name">ARAFA TOURÉ</div>
-    <p class="subtitle">Aujourd'hui, les étoiles brillent un peu plus fort… parce qu'une personne précieuse mérite une journée extraordinaire. ✨</p>
-    <button id="start">✨ Découvrir ma surprise</button>
-
-    <section class="panel" aria-label="Vœux d'anniversaire">
-      <h2>Un univers rien que pour toi</h2>
-      <p>Que cette nouvelle année de ta vie soit remplie de lumière, de belles découvertes, de paix, de réussite et de moments qui font sourire le cœur.</p>
-    </section>
-
-    <section class="panel" aria-label="Gâteau d'anniversaire">
-      <h2>Fais un vœu, Arafa</h2>
-      <div class="cake" id="cake" aria-hidden="true">🎂</div>
-      <p class="candles" id="candleText">Les bougies attendent ton vœu…</p>
-      <button id="blow">🌬️ Souffler les bougies</button>
-    </section>
-
-    <section class="panel" aria-label="Lettre personnelle">
-      <h2>Un message de ton frère</h2>
-      <p>Il y a des cadeaux qu'on ne peut pas emballer : les mots sincères et l'affection.</p>
-      <div style="margin-top:20px"><button id="openLetter">💌 Ouvrir ta lettre</button></div>
-      <article class="letter" id="letter">
-        <h3>Chère Arafa,</h3>
-        <p>En ce jour spécial, je voulais t'offrir quelque chose d'un peu différent : un petit univers créé spécialement pour toi.</p>
-        <p>Je te souhaite une vie remplie de bonheur, de santé, de courage et de réussite. Que tes rêves prennent forme, que tes efforts portent leurs fruits et que tu trouves toujours une raison de sourire.</p>
-        <p>Merci d'être une sœur précieuse. Peu importe les chemins de la vie, sache que tu as une place particulière dans mon cœur.</p>
-        <p>Joyeux anniversaire, Arafa ! Que le meilleur t'accompagne aujourd'hui et chaque jour. ❤️</p>
-        <p style="text-align:right;color:#70449b">Avec toute mon affection,<br><strong>Ton frère</strong></p>
-      </article>
-    </section>
-    <div class="footer"><span class="sparkle">✦</span> Créé spécialement pour Arafa Touré <span class="sparkle">✦</span><br>Avec amour, par ton frère.</div>
-  </main>
-  <script>
-    (() => {
-      const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');
-      let stars=[],w=0,h=0;
-      function resize(){w=canvas.width=innerWidth*devicePixelRatio;h=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';stars=Array.from({length:Math.min(180,Math.floor(innerWidth/5))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.7+.3,a:Math.random(),s:Math.random()*.012+.003}))}
-      function draw(){ctx.clearRect(0,0,w,h);for(const s of stars){s.a+=s.s;if(s.a>1||s.a<.15)s.s*=-1;ctx.globalAlpha=s.a;ctx.fillStyle='#fff4d4';ctx.beginPath();ctx.arc(s.x,s.y,s.r*devicePixelRatio,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;requestAnimationFrame(draw)}
-      addEventListener('resize',resize);resize();draw();
-      const conf=document.getElementById('confetti'),c=conf.getContext('2d');let bits=[],anim=false;
-      function burst(){conf.width=innerWidth*devicePixelRatio;conf.height=innerHeight*devicePixelRatio;bits=Array.from({length:180},()=>({x:innerWidth*devicePixelRatio/2,y:innerHeight*.35*devicePixelRatio,vx:(Math.random()-.5)*11*devicePixelRatio,vy:(Math.random()*-9-3)*devicePixelRatio,size:(Math.random()*5+3)*devicePixelRatio,life:100+Math.random()*60,hue:Math.random()*70+260}));if(!anim){anim=true;frame()}}
-      function frame(){c.clearRect(0,0,conf.width,conf.height);bits=bits.filter(b=>b.life-->0&&b.y<conf.height+30);for(const b of bits){b.x+=b.vx;b.y+=b.vy;b.vy+=.16*devicePixelRatio;c.fillStyle='hsl('+b.hue+' 85% 75%)';c.fillRect(b.x,b.y,b.size,b.size*1.5)}if(bits.length)requestAnimationFrame(frame);else anim=false}
-      document.getElementById('start').addEventListener('click',()=>{burst();document.querySelector('.panel').scrollIntoView({behavior:'smooth',block:'center'});});
-      document.getElementById('blow').addEventListener('click',()=>{document.getElementById('cake').textContent='🍰';document.getElementById('candleText').textContent='Vœu envoyé dans les étoiles ! Qu’il se réalise. ✨';document.getElementById('blow').textContent='💖 Vœu envoyé';document.getElementById('blow').disabled=true;burst()});
-      document.getElementById('openLetter').addEventListener('click',()=>{document.getElementById('letter').classList.add('show');document.getElementById('openLetter').textContent='💗 Ta lettre est ouverte';document.getElementById('letter').scrollIntoView({behavior:'smooth',block:'center'});burst()});
-    })();
-  </script>
-</body>
-</html>
+<canvas id="stars" aria-hidden="true"></canvas><div class="aurora" aria-hidden="true"></div><canvas id="confetti" aria-hidden="true"></canvas>
+<div class="intro" id="intro"><div class="intro-inner"><div class="intro-star">✧ ☾ ✧</div><p class="eyebrow">Un portail magique s'ouvre</p><h2>Bienvenue dans ton univers, Arafa</h2><p class="subtitle">Une petite surprise préparée spécialement pour toi…</p><button id="enter">Entrer dans la magie ✨</button></div></div>
+<main>
+<div class="moon" aria-hidden="true">☾</div><div class="eyebrow">Une petite surprise rien que pour toi</div>
+<h1>Joyeux<br>Anniversaire</h1><div class="name">ARAFA TOURÉ</div>
+<p class="subtitle">Aujourd'hui, les étoiles brillent un peu plus fort… parce qu'une personne précieuse mérite une journée extraordinaire. ✨</p>
+<button id="start">✨ Découvrir ma surprise</button>
+<section class="panel" aria-label="Vœux d'anniversaire"><h2>Un univers rien que pour toi</h2><p>Que cette nouvelle année de ta vie soit remplie de lumière, de belles découvertes, de paix, de réussite et de moments qui font sourire le cœur.</p></section>
+<section class="panel" aria-label="Compte à rebours"><h2>La magie revient chaque année</h2><p>Le prochain chapitre de ton anniversaire commence dans…</p><div class="countdown" aria-live="off"><div class="timebox"><strong id="days">--</strong><span>Jours</span></div><div class="timebox"><strong id="hours">--</strong><span>Heures</span></div><div class="timebox"><strong id="minutes">--</strong><span>Minutes</span></div><div class="timebox"><strong id="seconds">--</strong><span>Secondes</span></div></div><p class="sound-note" id="countLabel">Rendez-vous le 28 novembre prochain 💜</p></section>
+<section class="panel" aria-label="Gâteau d'anniversaire"><h2>Fais un vœu, Arafa</h2><div class="cake" id="cake" aria-hidden="true">🎂</div><p class="candles" id="candleText">Les bougies attendent ton vœu…</p><button id="blow">🌬️ Souffler les bougies</button></section>
+<section class="panel" aria-label="Lettre personnelle"><h2>Un message de ton frère</h2><p>Il y a des cadeaux qu'on ne peut pas emballer : les mots sincères et l'affection.</p><div style="margin-top:20px"><button id="openLetter">💌 Ouvrir ta lettre</button></div>
+<article class="letter" id="letter"><h3>Chère Arafa,</h3><p>En ce jour spécial, je voulais t'offrir quelque chose d'un peu différent : un petit univers créé spécialement pour toi.</p><p>Je te souhaite une vie remplie de bonheur, de santé, de courage et de réussite. Que tes rêves prennent forme, que tes efforts portent leurs fruits et que tu trouves toujours une raison de sourire.</p><p>Merci d'être une sœur précieuse. Peu importe les chemins de la vie, sache que tu as une place particulière dans mon cœur.</p><p>Joyeux anniversaire, Arafa ! Que le meilleur t'accompagne aujourd'hui et chaque jour. ❤️</p><p style="text-align:right;color:#70449b">Avec toute mon affection,<br><strong>Ton frère</strong></p></article></section>
+<section class="panel" aria-label="Dernière surprise"><h2>Un dernier secret…</h2><p>Il reste une dernière petite étoile à découvrir.</p><div style="margin-top:18px"><button id="secretBtn" class="secondary">🔐 Révéler le secret</button></div><div class="secret" id="secret"><p>🌟 Arafa, n'oublie jamais que tu es unique, que tu mérites le meilleur et que ton frère croit en toi. Que la vie t'offre mille raisons de sourire. Je t'aime, ma sœur ! 💜</p></div></section>
+<div style="margin-top:18px"><button id="sound" class="secondary" aria-pressed="false">♫ Activer l'ambiance magique</button><p class="sound-note">Son doux facultatif — tu peux l'arrêter à tout moment.</p></div>
+<div class="footer"><span class="sparkle">✦</span> Créé spécialement pour Arafa Touré <span class="sparkle">✦</span><br>Avec amour, par ton frère · HASTA PRODUCTION</div>
+</main>
+<script>
+(()=>{
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');let stars=[],w=0,h=0;
+function resize(){w=canvas.width=innerWidth*devicePixelRatio;h=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';stars=Array.from({length:Math.min(180,Math.floor(innerWidth/5))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.7+.3,a:Math.random(),s:Math.random()*.012+.003}))}
+function draw(){ctx.clearRect(0,0,w,h);for(const s of stars){s.a+=s.s;if(s.a>1||s.a<.15)s.s*=-1;ctx.globalAlpha=s.a;ctx.fillStyle='#fff4d4';ctx.beginPath();ctx.arc(s.x,s.y,s.r*devicePixelRatio,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;if(!reduced)requestAnimationFrame(draw)}
+addEventListener('resize',resize);resize();draw();
+const conf=document.getElementById('confetti'),c=conf.getContext('2d');let bits=[],anim=false;
+function burst(){if(reduced)return;conf.width=innerWidth*devicePixelRatio;conf.height=innerHeight*devicePixelRatio;bits=Array.from({length:150},()=>({x:innerWidth*devicePixelRatio/2,y:innerHeight*.35*devicePixelRatio,vx:(Math.random()-.5)*11*devicePixelRatio,vy:(Math.random()*-9-3)*devicePixelRatio,size:(Math.random()*5+3)*devicePixelRatio,life:100+Math.random()*60,hue:Math.random()*70+260}));if(!anim){anim=true;frame()}}
+function frame(){c.clearRect(0,0,conf.width,conf.height);bits=bits.filter(b=>b.life-->0&&b.y<conf.height+30);for(const b of bits){b.x+=b.vx;b.y+=b.vy;b.vy+=.16*devicePixelRatio;c.fillStyle='hsl('+b.hue+' 85% 75%)';c.fillRect(b.x,b.y,b.size,b.size*1.5)}if(bits.length)requestAnimationFrame(frame);else anim=false}
+document.getElementById('enter').addEventListener('click',()=>{document.getElementById('intro').classList.add('hide');burst()});
+document.getElementById('start').addEventListener('click',()=>{burst();document.querySelector('.panel').scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'})});
+document.getElementById('blow').addEventListener('click',()=>{document.getElementById('cake').textContent='🍰';document.getElementById('candleText').textContent='Vœu envoyé dans les étoiles ! Qu’il se réalise. ✨';const b=document.getElementById('blow');b.textContent='💖 Vœu envoyé';b.disabled=true;burst()});
+document.getElementById('openLetter').addEventListener('click',()=>{document.getElementById('letter').classList.add('show');document.getElementById('openLetter').textContent='💗 Ta lettre est ouverte';document.getElementById('letter').scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});burst()});
+document.getElementById('secretBtn').addEventListener('click',()=>{document.getElementById('secret').classList.add('show');document.getElementById('secretBtn').textContent='💜 Secret découvert';burst()});
+function updateCountdown(){const now=new Date();let target=new Date(now.getFullYear(),10,28,0,0,0);if(now>=target)target=new Date(now.getFullYear()+1,10,28,0,0,0);let diff=Math.max(0,target-now);const d=Math.floor(diff/86400000);diff%=86400000;const h=Math.floor(diff/3600000);diff%=3600000;const m=Math.floor(diff/60000);const s=Math.floor(diff/1000)%60;document.getElementById('days').textContent=d;document.getElementById('hours').textContent=String(h).padStart(2,'0');document.getElementById('minutes').textContent=String(m).padStart(2,'0');document.getElementById('seconds').textContent=String(s).padStart(2,'0');}
+updateCountdown();setInterval(updateCountdown,1000);
+let audio=null,oscillators=[],gain=null,soundOn=false;
+function startSound(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audio=new AC();gain=audio.createGain();gain.gain.value=.025;gain.connect(audio.destination);[261.63,329.63,392,523.25].forEach((freq,i)=>{const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=freq;g.gain.value=[.22,.12,.1,.07][i];o.connect(g);g.connect(gain);o.start();oscillators.push(o)});soundOn=true;document.getElementById('sound').textContent='♫ Désactiver l’ambiance magique';document.getElementById('sound').setAttribute('aria-pressed','true')}
+function stopSound(){oscillators.forEach(o=>{try{o.stop()}catch(e){}});oscillators=[];if(audio){audio.close();audio=null}soundOn=false;document.getElementById('sound').textContent='♫ Activer l’ambiance magique';document.getElementById('sound').setAttribute('aria-pressed','false')}
+document.getElementById('sound').addEventListener('click',()=>{if(soundOn)stopSound();else startSound()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&soundOn)stopSound()});
+})();
+</script>
+</body></html>
