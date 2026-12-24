@@ -54,6 +54,15 @@ button:disabled{opacity:.7;cursor:default}
 .gift-message.show{display:block}
 .wish-card{min-height:86px;display:grid;place-items:center;margin:18px auto;padding:18px;border-radius:16px;background:#ffffff0c;border:1px solid #d8b8f566;font:1.1rem/1.8 Georgia,serif;color:#fff1d1}
 .magic-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+
+.chest-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px auto 8px;max-width:680px}
+.chest-card{padding:18px 10px;border:1px solid #f6d98b66;border-radius:18px;background:#ffffff0b;min-width:0}
+.chest-icon{font-size:3.2rem;display:block;margin:4px 0 12px;filter:drop-shadow(0 0 14px #f6d98b55);transition:transform .5s}
+.chest-card.opened .chest-icon{transform:translateY(-7px) scale(1.12)}
+.chest-card button{padding:11px 14px;min-height:42px;font-size:.78rem}
+.chest-reveal{display:none;margin:14px 0 0;color:#fff1d1;font: .95rem/1.7 Georgia,serif;animation:appear .6s ease}
+.chest-reveal.show{display:block}
+@media(max-width:560px){.chest-grid{grid-template-columns:1fr;max-width:320px}.chest-card{padding:15px}}
 \n@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -72,7 +81,14 @@ button:disabled{opacity:.7;cursor:default}
 <article class="letter" id="letter"><h3>Chère Arafa,</h3><p>En ce jour spécial, je voulais t'offrir quelque chose d'un peu différent : un petit univers créé spécialement pour toi.</p><p>Je te souhaite une vie remplie de bonheur, de santé, de courage et de réussite. Que tes rêves prennent forme, que tes efforts portent leurs fruits et que tu trouves toujours une raison de sourire.</p><p>Merci d'être une sœur précieuse. Peu importe les chemins de la vie, sache que tu as une place particulière dans mon cœur.</p><p>Joyeux anniversaire, Arafa ! Que le meilleur t'accompagne aujourd'hui et chaque jour. ❤️</p><p style="text-align:right;color:#70449b">Avec toute mon affection,<br><strong>Ton frère</strong></p></article></section>
 <section class="panel" aria-label="Cadeau magique"><h2>Un cadeau caché pour toi</h2><p>Un petit paquet venu tout droit de l'univers des étoiles… Ouvre-le pour découvrir ton message.</p><div class="gift-wrap"><div class="gift-box" id="giftBox" aria-hidden="true">🎁</div></div><button id="openGift">🎀 Ouvrir mon cadeau</button><div class="gift-message" id="giftMessage" aria-live="polite">Arafa, que chaque jour t'apporte une nouvelle raison de croire en tes rêves. Tu mérites le bonheur, la douceur et la réussite. 💜</div></section>
 <section class="panel" aria-label="Générateur de vœux"><h2>La constellation des beaux vœux</h2><p>Appuie pour recevoir un nouveau souhait rien que pour toi.</p><div class="wish-card" id="wishCard" aria-live="polite">✨ Ton prochain vœu t'attend…</div><div class="magic-actions"><button id="newWish">🌟 Un autre vœu</button><button id="starRain" class="secondary">☄️ Pluie d'étoiles</button></div></section>
-<section class="panel" aria-label="Dernière surprise"><h2>Un dernier secret…</h2><p>Il reste une dernière petite étoile à découvrir.</p><div style="margin-top:18px"><button id="secretBtn" class="secondary">🔐 Révéler le secret</button></div><div class="secret" id="secret"><p>🌟 Arafa, n'oublie jamais que tu es unique, que tu mérites le meilleur et que ton frère croit en toi. Que la vie t'offre mille raisons de sourire. Je t'aime, ma sœur ! 💜</p></div></section>
+
+<section class="panel" aria-label="Trois coffres mystérieux"><h2>Les trois coffres mystérieux</h2><p>Trois petits trésors t'attendent. Choisis chaque coffre pour découvrir ce qu'il garde précieusement pour toi. 🔮</p>
+<div class="chest-grid">
+<div class="chest-card" id="chestCard1"><span class="chest-icon" aria-hidden="true">🧰</span><button class="chest-open" data-chest="1">Ouvrir le coffre 1</button><p class="chest-reveal" id="chestReveal1">Arafa, ta présence est un cadeau. Garde toujours cette belle lumière qui te rend unique. 💎</p></div>
+<div class="chest-card" id="chestCard2"><span class="chest-icon" aria-hidden="true">🎁</span><button class="chest-open" data-chest="2">Ouvrir le coffre 2</button><p class="chest-reveal" id="chestReveal2">Même lorsque les chemins sont différents, les liens du cœur restent précieux. Ton frère sera toujours fier de toi. ❤️</p></div>
+<div class="chest-card" id="chestCard3"><span class="chest-icon" aria-hidden="true">🏆</span><button class="chest-open" data-chest="3">Ouvrir le coffre 3</button><p class="chest-reveal" id="chestReveal3">Que Dieu protège tes pas, bénisse tes projets et remplisse ta vie de santé, de paix et de réussite. 🤲</p></div>
+</div><p class="sound-note" id="chestStatus" aria-live="polite">Chaque coffre cache un trésor différent…</p></section>
+\n<section class="panel" aria-label="Dernière surprise"><h2>Un dernier secret…</h2><p>Il reste une dernière petite étoile à découvrir.</p><div style="margin-top:18px"><button id="secretBtn" class="secondary">🔐 Révéler le secret</button></div><div class="secret" id="secret"><p>🌟 Arafa, n'oublie jamais que tu es unique, que tu mérites le meilleur et que ton frère croit en toi. Que la vie t'offre mille raisons de sourire. Je t'aime, ma sœur ! 💜</p></div></section>
 <div style="margin-top:18px"><button id="sound" class="secondary" aria-pressed="false">♫ Activer l'ambiance magique</button><p class="sound-note">Son doux facultatif — tu peux l'arrêter à tout moment.</p></div>
 <div class="footer"><span class="sparkle">✦</span> Créé spécialement pour Arafa Touré <span class="sparkle">✦</span><br>Avec amour, par ton frère · HASTA PRODUCTION</div>
 </main>
@@ -97,6 +113,8 @@ const wishes=['Que tes rêves trouvent toujours un chemin vers la réalité. �
 let wishIndex=-1;
 document.getElementById('newWish').addEventListener('click',()=>{let next;do{next=Math.floor(Math.random()*wishes.length)}while(next===wishIndex);wishIndex=next;document.getElementById('wishCard').textContent=wishes[wishIndex];burst()});
 document.getElementById('starRain').addEventListener('click',()=>{burst();document.getElementById('wishCard').textContent='☄️ Que les étoiles veillent sur toi, Arafa ! 💜'});
+
+document.querySelectorAll('.chest-open').forEach(button=>{button.addEventListener('click',()=>{const n=button.dataset.chest;document.getElementById('chestCard'+n).classList.add('opened');document.getElementById('chestReveal'+n).classList.add('show');button.textContent='✨ Trésor découvert';button.disabled=true;const opened=document.querySelectorAll('.chest-open:disabled').length;document.getElementById('chestStatus').textContent=opened===3?'Les trois trésors sont à toi, Arafa ! Que chacun t’accompagne longtemps. 💜':opened+' trésor'+(opened>1?'s':'')+' découvert'+(opened>1?'s':'')+' sur 3.';burst()})});
 \nfunction updateCountdown(){const now=new Date();let target=new Date(now.getFullYear(),10,28,0,0,0);if(now>=target)target=new Date(now.getFullYear()+1,10,28,0,0,0);let diff=Math.max(0,target-now);const d=Math.floor(diff/86400000);diff%=86400000;const h=Math.floor(diff/3600000);diff%=3600000;const m=Math.floor(diff/60000);const s=Math.floor(diff/1000)%60;document.getElementById('days').textContent=d;document.getElementById('hours').textContent=String(h).padStart(2,'0');document.getElementById('minutes').textContent=String(m).padStart(2,'0');document.getElementById('seconds').textContent=String(s).padStart(2,'0');}
 updateCountdown();setInterval(updateCountdown,1000);
 let audio=null,oscillators=[],gain=null,soundOn=false;
