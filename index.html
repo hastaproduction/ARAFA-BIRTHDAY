@@ -85,6 +85,31 @@ button:disabled{opacity:.7;cursor:default}
 @keyframes fireworkPop{0%{opacity:0;transform:scale(.2)}15%{opacity:1}100%{opacity:0;transform:scale(8)}}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+
+/* Lisibilité renforcée : textes et commandes légèrement agrandis */
+.subtitle{font-size:1.12rem;line-height:1.85}
+.panel h2{font-size:clamp(1.7rem,5.4vw,2.4rem)}
+.panel p{font-size:1.12rem;line-height:1.9}
+button{font-size:1rem;min-height:52px}
+.eyebrow{font-size:.78rem}
+.journey-label{font-size:.82rem}
+.step-progress{font-size:.86rem}
+.timebox span{font-size:.76rem}
+.candles{font-size:1rem}
+.sound-note,.footer{font-size:.9rem;line-height:1.8}
+.letter p{font-size:1.08rem;line-height:1.95}
+.chest-card button{font-size:.9rem}
+.chest-reveal{font-size:1.04rem;line-height:1.8}
+.well-form textarea{font-size:1.08rem;line-height:1.7}
+.well-result{font-size:1.12rem;line-height:1.9}
+.finale-caption{font-size:.98rem}
+@media(max-width:560px){
+  main{width:94%}
+  .panel{padding:25px 17px}
+  .panel p{font-size:1.08rem}
+  button{font-size:.98rem;padding:14px 19px}
+  .journey-label{font-size:.78rem}
+}
 </style>
 </head>
 <body>
