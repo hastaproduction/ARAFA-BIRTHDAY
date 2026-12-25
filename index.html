@@ -135,6 +135,7 @@ button{font-size:1rem;min-height:52px}
 </style>
 </head>
 <body>
+<audio id="customAmbient" src="musique-arafa.mp3" preload="auto" loop></audio>
 <canvas id="stars" aria-hidden="true"></canvas><div class="aurora" aria-hidden="true"></div><canvas id="confetti" aria-hidden="true"></canvas>
 <div class="intro" id="intro"><div class="intro-inner"><div class="intro-star">✧ ☾ ✧</div><p class="eyebrow">Un portail magique s'ouvre</p><h2>Bienvenue dans ton univers, Arafa</h2><p class="subtitle">Une petite surprise préparée spécialement pour toi…</p><button id="enter">Entrer dans la magie ✨</button></div></div>
 <main>
@@ -215,7 +216,7 @@ function init(){
       if(bits.some(b=>b.life>0))requestAnimationFrame(frame);else c.clearRect(0,0,canvas.width,canvas.height);
     }requestAnimationFrame(frame);
   }
-  listen('enter','click',()=>{const intro=$('intro');if(intro)intro.classList.add('hide');burst()});
+  listen('enter','click',()=>{const intro=$('intro');if(intro)intro.classList.add('hide');startMusic();burst()});
   listen('journeyMenuToggle','click',()=>{
     const list=$('journeyMenuList'),toggle=$('journeyMenuToggle');
     if(!list||!toggle)return;
@@ -322,9 +323,13 @@ function init(){
 
   function countdown(){const now=new Date();let target=new Date(now.getFullYear(),10,28);if(now>=target)target=new Date(now.getFullYear()+1,10,28);let d=target-now;const vals=[Math.floor(d/86400000)];d%=86400000;vals.push(Math.floor(d/3600000));d%=3600000;vals.push(Math.floor(d/60000));vals.push(Math.floor(d/1000)%60);['days','hours','minutes','seconds'].forEach((id,i)=>{if($(id))$(id).textContent=i?String(vals[i]).padStart(2,'0'):vals[i];});}
   countdown();window.setInterval(countdown,1000);
-  let audio=null,osc=[],soundOn=false;
-  function stopSound(){osc.forEach(o=>{try{o.stop()}catch(e){}});osc=[];if(audio){audio.close();audio=null;}soundOn=false;const b=$('sound');if(b){b.textContent='♫ Activer l’ambiance magique';b.setAttribute('aria-pressed','false');}}
-  listen('sound','click',()=>{if(soundOn){stopSound();return;}const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audio=new AC();const gain=audio.createGain();gain.gain.value=.02;gain.connect(audio.destination);[261.63,329.63,392,523.25].forEach((hz,i)=>{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=hz;g.gain.value=[.2,.12,.1,.06][i];o.connect(g);g.connect(gain);o.start();osc.push(o)});soundOn=true;const b=$('sound');if(b){b.textContent='♫ Désactiver l’ambiance magique';b.setAttribute('aria-pressed','true');}});
+  const music=$('customAmbient');
+  let soundOn=false;
+  async function startMusic(){if(!music)return;try{music.volume=.35;await music.play();soundOn=true;updateSoundButton();}catch(error){soundOn=false;updateSoundButton();}}
+  function updateSoundButton(){const b=$('sound');if(b){b.textContent=soundOn?'♫ Mettre la musique en pause':'♫ Écouter la musique d’Arafa';b.setAttribute('aria-pressed',soundOn?'true':'false');}}
+  function stopSound(){if(music)music.pause();soundOn=false;updateSoundButton();}
+  listen('sound','click',()=>{if(soundOn){stopSound();return;}startMusic();});
+  if(music){music.addEventListener('play',()=>{soundOn=true;updateSoundButton();});music.addEventListener('pause',()=>{soundOn=false;updateSoundButton();});}
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&soundOn)stopSound();});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
