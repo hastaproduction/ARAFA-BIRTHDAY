@@ -333,8 +333,11 @@ function init(){
   listen('sound','click',()=>{if(soundOn){stopSound();return;}startMusic();});
   if(music){music.addEventListener('play',()=>{soundOn=true;updateSoundButton();});music.addEventListener('pause',()=>{soundOn=false;updateSoundButton();});}
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&soundOn)stopSound();});
+  document.querySelectorAll('.arafa-photo[data-photo]').forEach(btn=>btn.addEventListener('click',()=>{const box=$('arafaLightbox'),img=$('arafaLightboxImage');if(box&&img){img.src=btn.dataset.photo;box.hidden=false;}}));
+  listen('arafaLightboxClose','click',()=>{const box=$('arafaLightbox'),img=$('arafaLightboxImage');if(box)box.hidden=true;if(img)img.src='';});
+  listen('arafaLightbox','click',e=>{if(e.target===$('arafaLightbox')){$('arafaLightbox').hidden=true;$('arafaLightboxImage').src='';}});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
-\n  document.querySelectorAll('.arafa-photo[data-photo]').forEach(btn=>btn.addEventListener('click',()=>{const box=$('arafaLightbox'),img=$('arafaLightboxImage');if(box&&img){img.src=btn.dataset.photo;box.hidden=false;}}));\n  listen('arafaLightboxClose','click',()=>{const box=$('arafaLightbox'),img=$('arafaLightboxImage');if(box)box.hidden=true;if(img)img.src='';});\n  listen('arafaLightbox','click',e=>{if(e.target===$('arafaLightbox')){$('arafaLightbox').hidden=true;$('arafaLightboxImage').src='';}});\n</script>
+</script>
 </body></html>
