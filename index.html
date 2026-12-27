@@ -270,10 +270,6 @@ button:active{transform:translateY(1px) scale(.98)}
 
 /* Phase 10 — commandes audio élégantes et volume accessible */
 .music-dock{position:fixed;right:14px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:20;display:flex;flex-direction:column;align-items:stretch;gap:7px;width:min(260px,calc(100vw - 28px))}
-.music-volume{display:block;padding:9px 12px;border:1px solid #f6d98b88;border-radius:13px;background:#160d31ee;color:#fff1d1;box-shadow:0 5px 22px #0008;font:.78rem Arial,sans-serif}
-.music-volume span{display:flex;justify-content:space-between;gap:12px;margin-bottom:6px}
-.music-volume output{color:#f6d98b;font-variant-numeric:tabular-nums}
-.music-volume input{display:block;width:100%;height:22px;margin:0;accent-color:#e9c66e;cursor:pointer}
 .music-dock #sound{width:100%;margin:0}
 @media(max-width:480px){.music-dock{right:10px;bottom:calc(78px + env(safe-area-inset-bottom));width:min(245px,calc(100vw - 20px))}}
 
@@ -318,7 +314,6 @@ button{white-space:normal;overflow-wrap:anywhere;line-height:1.35}
   .star-map{gap:8px}
   .wish-star{flex:0 1 52px;width:52px;height:52px}
   .music-dock{right:10px;bottom:calc(12px + env(safe-area-inset-bottom));width:min(225px,calc(100vw - 20px))}
-  .music-volume{padding:6px 10px}
   .music-dock #sound{padding:10px 12px;font-size:.82rem}
   .journey-progress{width:100%;top:4px;padding:9px 12px}
   .step-nav{gap:8px}
@@ -343,7 +338,6 @@ button{white-space:normal;overflow-wrap:anywhere;line-height:1.35}
 
 <audio id="customAmbient" src="musique-arafa.mp3" preload="auto" loop></audio>
 <div class="music-dock" aria-label="Commandes de musique">
- <label class="music-volume" for="musicVolume"><span>Volume <output id="musicVolumeValue" for="musicVolume">35%</output></span><input id="musicVolume" type="range" min="0" max="100" value="35" step="1" aria-label="Régler le volume de la musique"></label>
  <button id="sound" class="secondary" type="button" aria-pressed="false" style="min-height:44px;padding:11px 15px;background:#160d31ee;color:#fff;border-color:#f6d98b;box-shadow:0 5px 22px #0008">♫ Écouter la musique d’Arafa</button>
 </div>
 <canvas id="stars" aria-hidden="true"></canvas><div class="aurora" aria-hidden="true"></div><canvas id="confetti" aria-hidden="true"></canvas>
@@ -566,16 +560,12 @@ function init(){
   function countdown(){const now=new Date();let target=new Date(now.getFullYear(),10,28);if(now>=target)target=new Date(now.getFullYear()+1,10,28);let d=target-now;const vals=[Math.floor(d/86400000)];d%=86400000;vals.push(Math.floor(d/3600000));d%=3600000;vals.push(Math.floor(d/60000));vals.push(Math.floor(d/1000)%60);['days','hours','minutes','seconds'].forEach((id,i)=>{if($(id))$(id).textContent=i?String(vals[i]).padStart(2,'0'):vals[i];});}
   countdown();window.setInterval(countdown,1000);
   const music=$('customAmbient');
-  const volumeControl=$('musicVolume');
-  const volumeValue=$('musicVolumeValue');
-  let soundOn=false,fadeTimer=null,fadeToken=0;
-  let targetVolume=volumeControl?Number(volumeControl.value)/100:.35;
-  function setMusicVolume(value){targetVolume=Math.max(0,Math.min(1,Number(value)/100));if(volumeValue)volumeValue.textContent=Math.round(targetVolume*100)+'%';if(music&&soundOn&&!fadeTimer)music.volume=targetVolume;}
+    let soundOn=false,fadeTimer=null,fadeToken=0;
+  let targetVolume=.35;
   function fadeMusic(from,to,duration,done){if(!music){if(done)done();return;}if(fadeTimer)clearInterval(fadeTimer);const token=++fadeToken,start=performance.now();music.volume=from;fadeTimer=window.setInterval(()=>{if(token!==fadeToken){clearInterval(fadeTimer);fadeTimer=null;return;}const progress=Math.min(1,(performance.now()-start)/duration);music.volume=from+(to-from)*progress;if(progress>=1){clearInterval(fadeTimer);fadeTimer=null;music.volume=to;if(done)done();}},35);}
   async function startMusic(){if(!music)return;try{music.loop=true;music.muted=false;if(music.readyState===0)music.load();if(fadeTimer){clearInterval(fadeTimer);fadeTimer=null;}music.volume=0;await music.play();soundOn=true;updateSoundButton();fadeMusic(0,targetVolume,650);}catch(error){soundOn=false;updateSoundButton();const b=$('sound');if(b)b.textContent='♫ Appuie ici pour lancer la musique';}}
   function updateSoundButton(){const b=$('sound');if(b){b.textContent=soundOn?'♫ Mettre la musique en pause':'♫ Écouter la musique d’Arafa';b.setAttribute('aria-pressed',soundOn?'true':'false');}}
   function stopSound(){if(!music)return;if(!soundOn){music.pause();return;}soundOn=false;updateSoundButton();if(fadeTimer){clearInterval(fadeTimer);fadeTimer=null;}fadeMusic(music.volume,0,420,()=>{music.pause();music.volume=targetVolume;});}
-  if(volumeControl){setMusicVolume(volumeControl.value);volumeControl.addEventListener('input',()=>setMusicVolume(volumeControl.value));}
   listen('sound','click',()=>{if(soundOn){stopSound();return;}startMusic();});
   if(music){music.addEventListener('play',()=>{soundOn=true;updateSoundButton();});music.addEventListener('pause',()=>{soundOn=false;updateSoundButton();});music.addEventListener('error',()=>{soundOn=false;const b=$('sound');if(b)b.textContent='♫ Musique indisponible — réessaie';updateSoundButton();});}
   const galleryButtons=Array.from(document.querySelectorAll('.arafa-photo[data-photo]'));
