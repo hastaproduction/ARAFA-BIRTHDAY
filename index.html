@@ -223,6 +223,21 @@ button:active{transform:translateY(1px) scale(.98)}
 @keyframes memoryPhotoReveal{from{opacity:.25;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
 @media(max-width:560px){.memory-photo.has-photo{min-height:230px}.memory-controls{gap:8px}.memory-controls button{flex:1;min-width:125px}}
 @media(prefers-reduced-motion:reduce){.memory-photo.has-photo>img{animation:none}}
+
+/* Phase 7 — spectacle final */
+.finale-stage{isolation:isolate;min-height:210px;box-shadow:inset 0 0 45px #09051e88,0 14px 36px #05021466;transition:box-shadow .4s ease,border-color .4s ease}
+.finale-stage.celebrating{border-color:#ffe7a0;box-shadow:inset 0 0 65px #dba7ef44,0 0 35px #f6d98b55,0 14px 36px #05021466}
+.finale-stage.celebrating .finale-name{animation:finaleNamePulse .9s ease-in-out infinite alternate}
+@keyframes finaleNamePulse{to{transform:scale(1.055);filter:brightness(1.45);text-shadow:0 0 18px #fff,0 0 42px #f6d98b,0 0 90px #dba7ef}}
+.finale-firework{width:9px;height:9px;box-shadow:0 0 10px 4px #f6d98b,0 0 28px 12px #dba7ef,0 0 45px 18px #fff4d4}
+.finale-firework:before,.finale-firework:after{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px dotted #fff0c8;transform:scale(1.7)}
+.finale-firework:after{inset:-10px;border-color:#dba7ef;transform:scale(2.4)}
+.finale-confetti{position:absolute;z-index:3;top:-12px;width:7px;height:12px;border-radius:2px;pointer-events:none;background:linear-gradient(145deg,#fff1c7,#f6d98b);box-shadow:0 0 8px #f6d98b88;animation:finaleConfettiFall var(--fall-time) linear var(--fall-delay) forwards}
+.finale-confetti:nth-of-type(3n){background:linear-gradient(145deg,#f0d4ff,#c78aff)}
+.finale-confetti:nth-of-type(4n){width:5px;height:9px;background:#fff}
+@keyframes finaleConfettiFall{0%{opacity:0;transform:translate3d(0,-10px,0) rotate(0)}12%{opacity:1}100%{opacity:0;transform:translate3d(var(--fall-x),230px,0) rotate(650deg)}}
+.finale-message.show{box-shadow:0 12px 34px #05021466,0 0 25px #f6d98b22}
+@media(prefers-reduced-motion:reduce){.finale-stage.celebrating .finale-name{animation:none}.finale-confetti{display:none}}
 </style>
 </head>
 <body>
@@ -435,7 +450,7 @@ function init(){
   listen('vaultForm','submit',event=>{event.preventDefault();const field=$('vaultCode'),error=$('vaultError'),message=$('vaultMessage');if(!field||!error||!message)return;if(field.value.trim().toUpperCase()==='ARAFA28'){error.textContent='';message.classList.add('show');field.disabled=true;const button=document.querySelector('#vaultForm button');if(button){button.textContent='💜 Coffre déverrouillé';button.disabled=true;}burst();message.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});}else{error.textContent='Ce code ne correspond pas. Réessaie doucement. ✨';field.value='';field.focus();}});
   listen('sendWish','click',()=>{const field=$('wishInput'),result=$('wellResult');if(!field||!result)return;const wish=field.value.trim();if(!wish){field.focus();return;}result.textContent='✨ « '+wish+' » ✨\nTon souhait s’envole maintenant vers les étoiles. Garde confiance en tes rêves, Arafa. 💜';result.classList.remove('show');void result.offsetWidth;result.classList.add('show');field.value='';const b=$('sendWish');if(b)b.textContent='🌟 Souhait envoyé';burst()});
 
-  listen('finaleButton','click',()=>{const stage=$('finaleStage'),message=$('finaleMessage'),button=$('finaleButton');if(message)message.classList.add('show');if(button){button.textContent='💖 Que la magie continue !';button.disabled=true;}if(stage&&!reduced){for(let i=0;i<18;i++){const spark=document.createElement('span');spark.className='finale-firework';spark.style.left=(8+Math.random()*84)+'%';spark.style.top=(12+Math.random()*76)+'%';spark.style.animationDelay=(Math.random()*.65)+'s';stage.appendChild(spark);window.setTimeout(()=>spark.remove(),2200);} }burst();if(stage)stage.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});});
+  listen('finaleButton','click',()=>{const stage=$('finaleStage'),message=$('finaleMessage'),button=$('finaleButton');if(message)message.classList.add('show');if(button){button.textContent='🎆 Relancer le grand final';button.disabled=false;}if(stage&&!reduced){stage.classList.remove('celebrating');void stage.offsetWidth;stage.classList.add('celebrating');for(let round=0;round<3;round++){window.setTimeout(()=>{for(let i=0;i<22;i++){const spark=document.createElement('span');spark.className='finale-firework';spark.style.left=(7+Math.random()*86)+'%';spark.style.top=(10+Math.random()*72)+'%';spark.style.animationDelay=(Math.random()*.22)+'s';stage.appendChild(spark);window.setTimeout(()=>spark.remove(),1900);}for(let i=0;i<28;i++){const conf=document.createElement('span');conf.className='finale-confetti';conf.style.left=(Math.random()*100)+'%';conf.style.setProperty('--fall-x',((Math.random()-.5)*150)+'px');conf.style.setProperty('--fall-time',(2.2+Math.random()*1.8)+'s');conf.style.setProperty('--fall-delay',(Math.random()*.45)+'s');stage.appendChild(conf);window.setTimeout(()=>conf.remove(),4700);}},round*650);}}burst();if(stage)stage.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});});
 
   function countdown(){const now=new Date();let target=new Date(now.getFullYear(),10,28);if(now>=target)target=new Date(now.getFullYear()+1,10,28);let d=target-now;const vals=[Math.floor(d/86400000)];d%=86400000;vals.push(Math.floor(d/3600000));d%=3600000;vals.push(Math.floor(d/60000));vals.push(Math.floor(d/1000)%60);['days','hours','minutes','seconds'].forEach((id,i)=>{if($(id))$(id).textContent=i?String(vals[i]).padStart(2,'0'):vals[i];});}
   countdown();window.setInterval(countdown,1000);
