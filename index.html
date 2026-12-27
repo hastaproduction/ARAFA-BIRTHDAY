@@ -328,12 +328,11 @@ function init(){
   countdown();window.setInterval(countdown,1000);
   const music=$('customAmbient');
   let soundOn=false;
-  async function startMusic(){if(!music)return;try{music.volume=.35;music.muted=false;await music.play();soundOn=true;updateSoundButton();}catch(error){soundOn=false;updateSoundButton();const b=$('sound');if(b)b.textContent='♫ Appuie pour écouter la musique';}}
+  async function startMusic(){if(!music)return;try{music.loop=true;music.volume=.35;music.muted=false;if(music.readyState===0)music.load();await music.play();soundOn=true;updateSoundButton();}catch(error){soundOn=false;updateSoundButton();const b=$('sound');if(b)b.textContent='♫ Appuie ici pour lancer la musique';}}
   function updateSoundButton(){const b=$('sound');if(b){b.textContent=soundOn?'♫ Mettre la musique en pause':'♫ Écouter la musique d’Arafa';b.setAttribute('aria-pressed',soundOn?'true':'false');}}
   function stopSound(){if(music)music.pause();soundOn=false;updateSoundButton();}
   listen('sound','click',()=>{if(soundOn){stopSound();return;}startMusic();});
-  if(music){music.addEventListener('play',()=>{soundOn=true;updateSoundButton();});music.addEventListener('pause',()=>{soundOn=false;updateSoundButton();});}
-  document.addEventListener('visibilitychange',()=>{if(document.hidden&&soundOn)stopSound();});
+  if(music){music.addEventListener('play',()=>{soundOn=true;updateSoundButton();});music.addEventListener('pause',()=>{soundOn=false;updateSoundButton();});music.addEventListener('error',()=>{soundOn=false;const b=$('sound');if(b)b.textContent='♫ Musique indisponible — réessaie';updateSoundButton();});}
   const galleryButtons=Array.from(document.querySelectorAll('.arafa-photo[data-photo]'));
   let galleryIndex=0;
   function showGalleryPhoto(index){if(!galleryButtons.length)return;galleryIndex=(index+galleryButtons.length)%galleryButtons.length;const btn=galleryButtons[galleryIndex],img=$('arafaLightboxImage'),caption=$('galleryCaption');if(img){img.src=btn.dataset.photo;const source=btn.querySelector('img');img.alt=source?source.alt:'Portrait d’Arafa';}if(caption){const title=btn.querySelector('strong');caption.textContent=(title?title.textContent:'Portrait')+' · '+(galleryIndex+1)+' / '+galleryButtons.length;}}
