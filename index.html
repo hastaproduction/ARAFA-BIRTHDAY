@@ -280,9 +280,6 @@ button:active{transform:translateY(1px) scale(.98)}
 
 
 /* Phase 10 — commandes audio élégantes et volume accessible */
-.music-dock{position:fixed;right:14px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:20;display:flex;flex-direction:column;align-items:stretch;gap:7px;width:min(260px,calc(100vw - 28px))}
-.music-dock #sound{width:100%;margin:0}
-@media(max-width:480px){.music-dock{right:10px;bottom:calc(78px + env(safe-area-inset-bottom));width:min(245px,calc(100vw - 20px))}}
 
 /* Phase 11 — constellation interactive de vœux */
 .arafa-constellation{max-width:560px;margin:26px auto 8px;padding:20px 16px;border:1px solid #f6d98b88;border-radius:20px;background:radial-gradient(ellipse at 50% 0%,#8c55b744,transparent 68%),linear-gradient(145deg,#1b1238,#261544);box-shadow:inset 0 0 35px #09051e88,0 10px 28px #05021455}.arafa-constellation h3{margin:0 0 8px;color:#ffe8ad;font:600 1.25rem Georgia,serif}.arafa-constellation>p{color:#e8d9f6;line-height:1.6}.star-map{display:flex;justify-content:center;align-items:center;gap:clamp(8px,3vw,20px);margin:20px auto;flex-wrap:wrap}.wish-star{position:relative;display:grid;place-items:center;width:clamp(48px,13vw,64px);height:clamp(48px,13vw,64px);padding:0;border:1px solid #f6d98b88;border-radius:50%;background:#ffffff0c;color:#ffe9a6;font-size:2rem;box-shadow:0 0 16px #dba7ef33;transition:transform .25s ease,background .25s ease,box-shadow .25s ease}.wish-star span{position:absolute;right:2px;bottom:0;font: .58rem Arial,sans-serif;color:#e8d9f6}.wish-star:hover,.wish-star:focus-visible{transform:translateY(-5px) scale(1.08);outline:2px solid #ffe9a6;outline-offset:3px}.wish-star.discovered{background:linear-gradient(145deg,#f6d98b44,#dba7ef44);color:#fff6c9;box-shadow:0 0 24px #f6d98b99,0 0 38px #dba7ef55}.star-progress{margin:10px 0;color:#f6d98b!important;font:600 .78rem Arial,sans-serif;letter-spacing:.04em}.star-wish{min-height:64px;padding:14px;border:1px solid #f6d98b55;border-radius:14px;background:#09051e66;color:#fff0cb;font:1rem/1.7 Georgia,serif}.star-wish.complete{border-color:#f6d98b;background:#f6d98b18;box-shadow:0 0 22px #f6d98b33}@media(prefers-reduced-motion:reduce){.wish-star{transition:none}}
@@ -305,7 +302,6 @@ button{white-space:normal;overflow-wrap:anywhere;line-height:1.35}
 .step-nav button{flex:1 1 125px;min-width:0}
 .memory-controls,.treasure-answer,.well-form,.vault-form{width:100%;min-width:0}
 .treasure-answer input{min-width:0;flex:1 1 150px}
-.music-dock{max-width:calc(100vw - 20px)}
 @media(max-width:600px){
   main{width:calc(100% - 20px);padding:24px 0 125px}
   .panel{margin:16px auto;padding:20px 14px;border-radius:19px}
@@ -324,8 +320,6 @@ button{white-space:normal;overflow-wrap:anywhere;line-height:1.35}
   .memory-controls button{flex:1 1 120px;min-width:0}
   .star-map{gap:8px}
   .wish-star{flex:0 1 52px;width:52px;height:52px}
-  .music-dock{right:10px;bottom:calc(12px + env(safe-area-inset-bottom));width:min(225px,calc(100vw - 20px))}
-  .music-dock #sound{padding:10px 12px;font-size:.82rem}
   .journey-progress{width:100%;top:4px;padding:9px 12px}
   .step-nav{gap:8px}
   .step-nav button{flex:1 1 110px;padding:11px 9px}
@@ -336,7 +330,6 @@ button{white-space:normal;overflow-wrap:anywhere;line-height:1.35}
   .panel h2{font-size:1.3rem}
   .arafa-gallery{grid-template-columns:1fr}
   .step-nav button{flex-basis:100%}
-  .music-dock{width:min(205px,calc(100vw - 16px));right:8px}
 }
 @media(prefers-reduced-motion:reduce){
   .panel.step-active{will-change:auto}
@@ -347,10 +340,6 @@ button{white-space:normal;overflow-wrap:anywhere;line-height:1.35}
 <body>
 <div class="flower-rain" aria-hidden="true"><span style="--x:5%;--size:17px;--duration:17s;--delay:-3s;--opacity:.55;--drift:35px">🌸</span><span style="--x:16%;--size:13px;--duration:21s;--delay:-12s;--opacity:.45;--drift:-28px">🌼</span><span style="--x:27%;--size:19px;--duration:19s;--delay:-7s;--opacity:.6;--drift:24px">🌺</span><span style="--x:39%;--size:14px;--duration:23s;--delay:-17s;--opacity:.5;--drift:-34px">🌸</span><span style="--x:51%;--size:16px;--duration:18s;--delay:-5s;--opacity:.55;--drift:30px">🌼</span><span style="--x:63%;--size:20px;--duration:22s;--delay:-14s;--opacity:.5;--drift:-25px">🌸</span><span style="--x:75%;--size:14px;--duration:20s;--delay:-9s;--opacity:.6;--drift:32px">🌺</span><span style="--x:88%;--size:18px;--duration:24s;--delay:-19s;--opacity:.5;--drift:-30px">🌸</span><span style="--x:95%;--size:12px;--duration:19s;--delay:-2s;--opacity:.45;--drift:20px">🌼</span><span style="--x:3%;--size:15px;--duration:22s;--delay:-4s;--opacity:.38;--drift:48px;--sway:14px">🌷</span><span style="--x:12%;--size:11px;--duration:26s;--delay:-16s;--opacity:.32;--drift:-38px;--sway:-10px">🌸</span><span style="--x:22%;--size:13px;--duration:20s;--delay:-8s;--opacity:.4;--drift:30px;--sway:12px">🌼</span><span style="--x:34%;--size:10px;--duration:28s;--delay:-22s;--opacity:.3;--drift:-42px;--sway:-14px">🌷</span><span style="--x:45%;--size:14px;--duration:24s;--delay:-11s;--opacity:.36;--drift:36px;--sway:10px">🌸</span><span style="--x:57%;--size:12px;--duration:27s;--delay:-19s;--opacity:.34;--drift:-32px;--sway:-12px">🌼</span><span style="--x:68%;--size:16px;--duration:21s;--delay:-6s;--opacity:.4;--drift:44px;--sway:14px">🌷</span><span style="--x:81%;--size:11px;--duration:29s;--delay:-24s;--opacity:.3;--drift:-40px;--sway:-12px">🌸</span><span style="--x:93%;--size:14px;--duration:23s;--delay:-13s;--opacity:.36;--drift:34px;--sway:10px">🌼</span></div>
 
-<audio id="customAmbient" src="musique-arafa.mp3" preload="auto" loop></audio>
-<div class="music-dock" aria-label="Commandes de musique">
- <button id="sound" class="secondary" type="button" aria-pressed="false" style="min-height:44px;padding:11px 15px;background:#160d31ee;color:#fff;border-color:#f6d98b;box-shadow:0 5px 22px #0008">♫ Écouter la musique d’Arafa</button>
-</div>
 <canvas id="stars" aria-hidden="true"></canvas><div class="aurora" aria-hidden="true"></div><canvas id="confetti" aria-hidden="true"></canvas>
 <div class="intro" id="intro"><div class="intro-inner"><div class="intro-star">✧ ☾ ✧</div><p class="eyebrow">Un portail magique s'ouvre</p><h2>Bienvenue dans ton univers, Arafa</h2><p class="subtitle">Une petite surprise préparée spécialement pour toi…</p><button id="enter">Entrer dans la magie ✨</button></div></div>
 <main>
@@ -570,15 +559,6 @@ function init(){
 
   function countdown(){const now=new Date();let target=new Date(now.getFullYear(),10,28);if(now>=target)target=new Date(now.getFullYear()+1,10,28);let d=target-now;const vals=[Math.floor(d/86400000)];d%=86400000;vals.push(Math.floor(d/3600000));d%=3600000;vals.push(Math.floor(d/60000));vals.push(Math.floor(d/1000)%60);['days','hours','minutes','seconds'].forEach((id,i)=>{if($(id))$(id).textContent=i?String(vals[i]).padStart(2,'0'):vals[i];});}
   countdown();window.setInterval(countdown,1000);
-  const music=$('customAmbient');
-    let soundOn=false,fadeTimer=null,fadeToken=0;
-  let targetVolume=.35;
-  function fadeMusic(from,to,duration,done){if(!music){if(done)done();return;}if(fadeTimer)clearInterval(fadeTimer);const token=++fadeToken,start=performance.now();music.volume=from;fadeTimer=window.setInterval(()=>{if(token!==fadeToken){clearInterval(fadeTimer);fadeTimer=null;return;}const progress=Math.min(1,(performance.now()-start)/duration);music.volume=from+(to-from)*progress;if(progress>=1){clearInterval(fadeTimer);fadeTimer=null;music.volume=to;if(done)done();}},35);}
-  async function startMusic(){if(!music)return;try{music.loop=true;music.muted=false;if(music.readyState===0)music.load();if(fadeTimer){clearInterval(fadeTimer);fadeTimer=null;}music.volume=0;await music.play();soundOn=true;updateSoundButton();fadeMusic(0,targetVolume,650);}catch(error){soundOn=false;updateSoundButton();const b=$('sound');if(b)b.textContent='♫ Appuie ici pour lancer la musique';}}
-  function updateSoundButton(){const b=$('sound');if(b){b.textContent=soundOn?'♫ Mettre la musique en pause':'♫ Écouter la musique d’Arafa';b.setAttribute('aria-pressed',soundOn?'true':'false');}}
-  function stopSound(){if(!music)return;if(!soundOn){music.pause();return;}soundOn=false;updateSoundButton();if(fadeTimer){clearInterval(fadeTimer);fadeTimer=null;}fadeMusic(music.volume,0,420,()=>{music.pause();music.volume=targetVolume;});}
-  listen('sound','click',()=>{if(soundOn){stopSound();return;}startMusic();});
-  if(music){music.addEventListener('play',()=>{soundOn=true;updateSoundButton();});music.addEventListener('pause',()=>{soundOn=false;updateSoundButton();});music.addEventListener('error',()=>{soundOn=false;const b=$('sound');if(b)b.textContent='♫ Musique indisponible — réessaie';updateSoundButton();});}
   const galleryButtons=Array.from(document.querySelectorAll('.arafa-photo[data-photo]'));
   let galleryIndex=0;
   function showGalleryPhoto(index){if(!galleryButtons.length)return;galleryIndex=(index+galleryButtons.length)%galleryButtons.length;const btn=galleryButtons[galleryIndex],img=$('arafaLightboxImage'),caption=$('galleryCaption');if(img){img.src=btn.dataset.photo;const source=btn.querySelector('img');img.alt=source?source.alt:'Portrait d’Arafa';}if(caption){const title=btn.querySelector('strong');caption.textContent=(title?title.textContent:'Portrait')+' · '+(galleryIndex+1)+' / '+galleryButtons.length;}}
