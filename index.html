@@ -137,6 +137,7 @@ button{font-size:1rem;min-height:52px}
 </head>
 <body>
 <audio id="customAmbient" src="musique-arafa.mp3" preload="auto" loop></audio>
+<button id="sound" class="secondary" type="button" aria-pressed="false" style="position:fixed;right:14px;bottom:16px;z-index:20;min-height:44px;padding:11px 15px;background:#160d31ee;color:#fff;border-color:#f6d98b;box-shadow:0 5px 22px #0008">♫ Écouter la musique d’Arafa</button>
 <canvas id="stars" aria-hidden="true"></canvas><div class="aurora" aria-hidden="true"></div><canvas id="confetti" aria-hidden="true"></canvas>
 <div class="intro" id="intro"><div class="intro-inner"><div class="intro-star">✧ ☾ ✧</div><p class="eyebrow">Un portail magique s'ouvre</p><h2>Bienvenue dans ton univers, Arafa</h2><p class="subtitle">Une petite surprise préparée spécialement pour toi…</p><button id="enter">Entrer dans la magie ✨</button></div></div>
 <main>
@@ -184,7 +185,7 @@ button{font-size:1rem;min-height:52px}
 <section class="panel" aria-label="Le mur de compliments"><h2>🌸 Le mur des compliments</h2><p>Chaque étoile cache un joli mot. Découvre-les un à un, ils sont tous pour toi, Arafa. 💜</p><div class="wish-card" id="complimentCard" aria-live="polite">✨ Ton premier compliment t’attend…</div><button id="complimentButton">🌷 Découvrir un compliment</button><p class="sound-note" id="complimentCount">0 compliment découvert</p></section>
 <section class="panel" aria-label="Partager la surprise"><h2>💌 Garde cette magie près de toi</h2><p>Cette petite création est un souvenir à garder. Tu peux partager le lien avec tes proches ou simplement le copier.</p><div style="margin-top:18px"><button id="shareSurprise">✨ Partager la surprise</button></div><p class="sound-note" id="shareStatus" role="status" aria-live="polite"></p></section>
 <section class="panel" aria-label="Dernière surprise"><h2>Un dernier secret…</h2><p>Il reste une dernière petite étoile à découvrir.</p><div style="margin-top:18px"><button id="secretBtn" class="secondary">🔐 Révéler le secret</button></div><div class="secret" id="secret"><p>🌟 Arafa, n'oublie jamais que tu es unique, que tu mérites le meilleur et que ton frère croit en toi. Que la vie t'offre mille raisons de sourire. Je t'aime, ma sœur ! 💜</p></div></section>
-<div style="margin-top:18px"><button id="sound" class="secondary" aria-pressed="false">♫ Activer l'ambiance magique</button><p class="sound-note">Son doux facultatif — tu peux l'arrêter à tout moment.</p></div>
+<p class="sound-note">Son doux facultatif — utilise le bouton musique en bas de l’écran pour l’activer ou le mettre en pause.</p>
 <div class="footer"><span class="sparkle">✦</span> Créé spécialement pour Arafa Touré <span class="sparkle">✦</span><br>Avec amour, par ton frère · HASTA PRODUCTION</div>
 </main>
 <script>
@@ -327,7 +328,7 @@ function init(){
   countdown();window.setInterval(countdown,1000);
   const music=$('customAmbient');
   let soundOn=false;
-  async function startMusic(){if(!music)return;try{music.volume=.35;await music.play();soundOn=true;updateSoundButton();}catch(error){soundOn=false;updateSoundButton();}}
+  async function startMusic(){if(!music)return;try{music.volume=.35;music.muted=false;await music.play();soundOn=true;updateSoundButton();}catch(error){soundOn=false;updateSoundButton();const b=$('sound');if(b)b.textContent='♫ Appuie pour écouter la musique';}}
   function updateSoundButton(){const b=$('sound');if(b){b.textContent=soundOn?'♫ Mettre la musique en pause':'♫ Écouter la musique d’Arafa';b.setAttribute('aria-pressed',soundOn?'true':'false');}}
   function stopSound(){if(music)music.pause();soundOn=false;updateSoundButton();}
   listen('sound','click',()=>{if(soundOn){stopSound();return;}startMusic();});
